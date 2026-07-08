@@ -1,0 +1,12 @@
+@model ProductNotFoundViewModel
+@{
+    ViewData["Title"] = Localizer["NotFoundTitle"];
+}
+
+<section class="state-panel" aria-labelledby="not-found-title">
+    <p class="eyebrow">404</p>
+    <h1 id="not-found-title">@Localizer["NotFoundTitle"]</h1>
+    <p>@Localizer["NotFoundBody"]</p>
+    <p class="text-muted small">@Localizer["NotFoundProductCode"] <code>@Model.ProductId</code></p>
+    <a class="btn btn-dark" asp-controller="Products" asp-action="Index">@Localizer["BackToProducts"]</a>
+</section>

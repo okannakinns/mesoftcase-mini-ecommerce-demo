@@ -1,0 +1,55 @@
+# Build outputs
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+
+# IDE / editor files
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Test and coverage outputs
+TestResults/
+coverage/
+coverage.*
+*.trx
+*.coverage
+*.coveragexml
+
+# Logs, temp and cache files
+*.log
+*.tmp
+*.temp
+*.cache
+*.bak
+*.swp
+*.DS_Store
+Thumbs.db
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+
+# NuGet
+*.nupkg
+packages/
+
+# Case/private instruction documents
+CODEX_MASTER_SPEC.md
+IMPLEMENTATION_STATUS.md
+*_MASTER_SPEC.md
+*_PRIVATE_SPEC.md
+*_BUSINESS_RULES.md
+CASE_SPEC*.md

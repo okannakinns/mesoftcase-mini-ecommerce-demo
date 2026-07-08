@@ -1,0 +1,153 @@
+@using System.Globalization
+@using MesoftCase.Application.Products.Dtos
+@using Microsoft.AspNetCore.Routing
+@model ProductListViewModel
+@{
+    var culture = CultureInfo.CurrentCulture;
+}
+
+@foreach (var product in Model.Products)
+{
+    <article class="product-card">
+        <a class="product-card-image" asp-controller="Products" asp-action="Details" asp-route-slug="@product.Slug" asp-route-variantId="@product.PreferredVariantId">
+            <img src="@product.ImagePath" alt='@Localizer["CatalogProductImageAlt", product.Name]' loading="lazy" onerror="this.src='/images/products/fallback.svg'" />
+        </a>
+        <div class="product-card-body">
+            <div class="product-card-copy">
+                <p class="eyebrow">@CategoryLabel(product.Category)</p>
+                <h2 class="product-card-title">@product.Name</h2>
+                <p class="product-card-description">@ProductShortDescription(product)</p>
+            </div>
+            <dl class="product-meta">
+                <div>
+                    <dt>@Localizer["CatalogStartingPrice"]</dt>
+                    <dd>@product.StartingPrice.ToString("C0", culture)</dd>
+                </div>
+                <div>
+                    <dt>@Localizer["CatalogColorCount"]</dt>
+                    <dd>@Localizer["CatalogColorCountValue", product.AvailableColorCount]</dd>
+                </div>
+                <div>
+                    <dt>@Localizer["CatalogStock"]</dt>
+                    <dd>@Localizer[product.IsInStock ? "CatalogInStock" : "CatalogOutOfStock"]</dd>
+                </div>
+            </dl>
+            <a class="btn btn-dark w-100" asp-controller="Products" asp-action="Details" asp-route-slug="@product.Slug" asp-route-variantId="@product.PreferredVariantId">
+                @Localizer["CatalogViewDetails"]
+            </a>
+        </div>
+    </article>
+}
+
+<span class="visually-hidden"
+      data-catalog-page-meta
+      data-next-url="@NextPageUrl()"
+      data-has-next="@Model.HasNextPage.ToString().ToLowerInvariant()"></span>
+
+@functions {
+    private string ProductShortDescription(ProductSummaryDto product)
+    {
+        var type = ProductShortMessageType(product.Name);
+        return type is null ? product.ShortDescription : Localizer[type];
+    }
+
+    private string CategoryLabel(string category)
+    {
+        var key = CategoryResourceKey(category);
+        return key is null ? category : Localizer[key];
+    }
+
+    private static string? ProductShortMessageType(string productName)
+    {
+        return productName switch
+        {
+            "NovaBook Air 13" => "ProductShortNovaBookAir13",
+            "NovaBook Pro 14" => "ProductShortNovaBookPro14",
+            "NovaBook Studio 16" => "ProductShortNovaBookStudio16",
+            "NovaBook Go 12" => "ProductShortNovaBookGo12",
+            "NovaBook Business 14" => "ProductShortNovaBookBusiness14",
+            "NovaBook Max 16" => "ProductShortNovaBookMax16",
+            "NovaBook Lite 14" => "ProductShortNovaBookLite14",
+            "NovaBook Flex 13" => "ProductShortNovaBookFlex13",
+            "NovaBook Dev 15" => "ProductShortNovaBookDev15",
+            "NovaBook Edit 15" => "ProductShortNovaBookEdit15",
+            "NovaBook Mini 11" => "ProductShortNovaBookMini11",
+            "NovaBook Workstation 17" => "ProductShortNovaBookWorkstation17",
+            _ => null
+        };
+    }
+
+    private static string? CategoryResourceKey(string category)
+    {
+        return category switch
+        {
+            "Ultrabook" => "CategoryUltrabook",
+            "Performance Laptop" => "CategoryPerformanceLaptop",
+            "Creator Laptop" => "CategoryCreatorLaptop",
+            "Student Laptop" => "CategoryStudentLaptop",
+            "Business Laptop" => "CategoryBusinessLaptop",
+            "Workstation" => "CategoryWorkstation",
+            _ => null
+        };
+    }
+
+    private string NextPageUrl()
+    {
+        if (!Model.HasNextPage)
+        {
+            return string.Empty;
+        }
+
+        var values = CatalogRouteValues();
+        values["page"] = Model.Page + 1;
+        values["ajax"] = true;
+        return Url.Action("Index", "Products", values) ?? string.Empty;
+    }
+
+    private RouteValueDictionary CatalogRouteValues()
+    {
+        var values = new RouteValueDictionary();
+
+        if (!string.IsNullOrWhiteSpace(Model.Query.Term))
+        {
+            values["q"] = Model.Query.Term;
+        }
+
+        if (!string.IsNullOrWhiteSpace(Model.Query.Category))
+        {
+            values["category"] = Model.Query.Category;
+        }
+
+        if (!string.IsNullOrWhiteSpace(Model.Query.Color))
+        {
+            values["color"] = Model.Query.Color;
+        }
+
+        if (Model.Query.MemoryGb.HasValue)
+        {
+            values["memoryGb"] = Model.Query.MemoryGb.Value;
+        }
+
+        if (Model.Query.StorageGb.HasValue)
+        {
+            values["storageGb"] = Model.Query.StorageGb.Value;
+        }
+
+        if (Model.Query.InStockOnly)
+        {
+            values["inStockOnly"] = true;
+        }
+
+        if (Model.Query.Sort != ProductSortOption.PriceAsc)
+        {
+            values["sort"] = Model.Query.Sort;
+        }
+
+        if (Model.PageSize != 6)
+        {
+            values["pageSize"] = Model.PageSize;
+        }
+
+        return values;
+    }
+}

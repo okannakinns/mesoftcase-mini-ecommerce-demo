@@ -1,0 +1,337 @@
+@using System.Globalization
+@using MesoftCase.Application.Products.Dtos
+@using Microsoft.AspNetCore.Routing
+@model ProductListViewModel
+@{
+    ViewData["Title"] = Localizer["NavProducts"];
+    var culture = CultureInfo.CurrentCulture;
+}
+
+<section class="catalog-header" aria-labelledby="catalog-title">
+    <div>
+        <p class="eyebrow">@Localizer["CatalogEyebrow"]</p>
+        <h1 id="catalog-title">@Localizer["CatalogTitle"]</h1>
+    </div>
+    <p>@Localizer["CatalogIntro"]</p>
+</section>
+
+<form class="catalog-search-panel" method="get" asp-controller="Products" asp-action="Index" role="search" aria-label='@Localizer["CatalogSearchLabel"]'>
+    <div class="search-main-field">
+        <label for="q">@Localizer["CatalogSearchField"]</label>
+        <input
+            class="form-control search-input"
+            id="q"
+            name="q"
+            type="search"
+            value="@Model.Query.Term"
+            placeholder='@Localizer["CatalogSearchPlaceholder"]'
+            autocomplete="off" />
+    </div>
+
+    <div class="search-filter-grid">
+        <div class="filter-field">
+            <label for="category">@Localizer["CatalogCategory"]</label>
+            <select class="form-select" id="category" name="category">
+                <option value="">@Localizer["CatalogAllCategories"]</option>
+                @foreach (var category in Model.Filters.Categories)
+                {
+                    <option value="@category" selected="@(string.Equals(Model.Query.Category, category, StringComparison.OrdinalIgnoreCase))">@CategoryLabel(category)</option>
+                }
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="color">@Localizer["CatalogColor"]</label>
+            <select class="form-select" id="color" name="color">
+                <option value="">@Localizer["CatalogAllColors"]</option>
+                @foreach (var color in Model.Filters.Colors)
+                {
+                    <option value="@color" selected="@(string.Equals(Model.Query.Color, color, StringComparison.OrdinalIgnoreCase))">@color</option>
+                }
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="memoryGb">@Localizer["CatalogMemory"]</label>
+            <select class="form-select" id="memoryGb" name="memoryGb">
+                <option value="">@Localizer["CatalogAllMemory"]</option>
+                @foreach (var memoryGb in Model.Filters.MemoryOptionsGb)
+                {
+                    <option value="@memoryGb" selected="@(Model.Query.MemoryGb == memoryGb)">@memoryGb GB</option>
+                }
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="storageGb">@Localizer["CatalogStorage"]</label>
+            <select class="form-select" id="storageGb" name="storageGb">
+                <option value="">@Localizer["CatalogAllStorage"]</option>
+                @foreach (var storageGb in Model.Filters.StorageOptionsGb)
+                {
+                    <option value="@storageGb" selected="@(Model.Query.StorageGb == storageGb)">@FormatStorage(storageGb)</option>
+                }
+            </select>
+        </div>
+
+        <div class="filter-field">
+            <label for="sort">@Localizer["CatalogSort"]</label>
+            <select class="form-select" id="sort" name="sort">
+                <option value="@ProductSortOption.PriceAsc" selected="@(Model.Query.Sort == ProductSortOption.PriceAsc)">@Localizer["CatalogSortPriceAsc"]</option>
+                <option value="@ProductSortOption.PriceDesc" selected="@(Model.Query.Sort == ProductSortOption.PriceDesc)">@Localizer["CatalogSortPriceDesc"]</option>
+                <option value="@ProductSortOption.NameAsc" selected="@(Model.Query.Sort == ProductSortOption.NameAsc)">@Localizer["CatalogSortNameAsc"]</option>
+                <option value="@ProductSortOption.NameDesc" selected="@(Model.Query.Sort == ProductSortOption.NameDesc)">@Localizer["CatalogSortNameDesc"]</option>
+            </select>
+        </div>
+
+        <label class="stock-filter">
+            <input class="form-check-input" type="checkbox" name="inStockOnly" value="true" checked="@Model.Query.InStockOnly" />
+            <span>@Localizer["CatalogInStockOnly"]</span>
+        </label>
+    </div>
+
+    <div class="filter-actions">
+        <input type="hidden" name="pageSize" value="@Model.PageSize" />
+        <button class="btn btn-dark" type="submit">@Localizer["CatalogSearchButton"]</button>
+        <a class="btn btn-outline-dark" asp-controller="Products" asp-action="Index">@Localizer["CatalogClearButton"]</a>
+    </div>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <section class="state-panel" role="alert">
+        <h2>@Localizer["CatalogLoadErrorTitle"]</h2>
+        <p>@Model.ErrorMessage</p>
+    </section>
+}
+else
+{
+    <section class="catalog-result-strip" aria-live="polite" aria-atomic="true">
+        <div>
+            <p id="catalog-result-summary">@ResultSummary()</p>
+            @if (Model.HasActiveFilters)
+            {
+                <div class="active-filter-list" aria-label='@Localizer["CatalogActiveFilters"]'>
+                    @if (!string.IsNullOrWhiteSpace(Model.Query.Term))
+                    {
+                        <a class="filter-chip filter-chip-removable" href="@RemoveFilterUrl("q")">
+                            <span>@Localizer["CatalogSearchChip", Model.Query.Term]</span>
+                            <span class="filter-remove" aria-hidden="true">&times;</span>
+                            <span class="visually-hidden">@Localizer["CatalogRemoveSearchFilter"]</span>
+                        </a>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Query.Category))
+                    {
+                        <a class="filter-chip filter-chip-removable" href="@RemoveFilterUrl("category")">
+                            <span>@Localizer["CatalogCategoryChip", CategoryLabel(Model.Query.Category)]</span>
+                            <span class="filter-remove" aria-hidden="true">&times;</span>
+                            <span class="visually-hidden">@Localizer["CatalogRemoveCategoryFilter"]</span>
+                        </a>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Query.Color))
+                    {
+                        <a class="filter-chip filter-chip-removable" href="@RemoveFilterUrl("color")">
+                            <span>@Localizer["CatalogColorChip", Model.Query.Color]</span>
+                            <span class="filter-remove" aria-hidden="true">&times;</span>
+                            <span class="visually-hidden">@Localizer["CatalogRemoveColorFilter"]</span>
+                        </a>
+                    }
+                    @if (Model.Query.MemoryGb.HasValue)
+                    {
+                        <a class="filter-chip filter-chip-removable" href="@RemoveFilterUrl("memoryGb")">
+                            <span>@Localizer["CatalogMemoryChip", Model.Query.MemoryGb]</span>
+                            <span class="filter-remove" aria-hidden="true">&times;</span>
+                            <span class="visually-hidden">@Localizer["CatalogRemoveMemoryFilter"]</span>
+                        </a>
+                    }
+                    @if (Model.Query.StorageGb.HasValue)
+                    {
+                        <a class="filter-chip filter-chip-removable" href="@RemoveFilterUrl("storageGb")">
+                            <span>@Localizer["CatalogStorageChip", FormatStorage(Model.Query.StorageGb.Value)]</span>
+                            <span class="filter-remove" aria-hidden="true">&times;</span>
+                            <span class="visually-hidden">@Localizer["CatalogRemoveStorageFilter"]</span>
+                        </a>
+                    }
+                    @if (Model.Query.InStockOnly)
+                    {
+                        <a class="filter-chip filter-chip-removable" href="@RemoveFilterUrl("inStockOnly")">
+                            <span>@Localizer["CatalogInStockChip"]</span>
+                            <span class="filter-remove" aria-hidden="true">&times;</span>
+                            <span class="visually-hidden">@Localizer["CatalogRemoveStockFilter"]</span>
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+        <span class="sort-note">@SortLabel(Model.Query.Sort)</span>
+    </section>
+
+    @if (!Model.HasProducts)
+    {
+        <section class="state-panel">
+            <h2>@Localizer[Model.HasActiveFilters ? "CatalogNoFilteredProductsTitle" : "CatalogNoProductsTitle"]</h2>
+            <p>@Localizer[Model.HasActiveFilters ? "CatalogNoFilteredProductsBody" : "CatalogNoProductsBody"]</p>
+            @if (Model.HasActiveFilters)
+            {
+                <a class="btn btn-dark" asp-controller="Products" asp-action="Index">@Localizer["CatalogClearFilters"]</a>
+            }
+        </section>
+    }
+    else
+    {
+        <section class="product-grid" data-product-grid aria-label='@Localizer["CatalogProductList"]' aria-describedby="catalog-result-summary">
+            @await Html.PartialAsync("_ProductCardsPage", Model)
+        </section>
+
+        <div class="catalog-infinite-loader @(Model.HasNextPage ? "is-idle" : "is-complete")"
+             data-catalog-loader
+             data-idle-text='@Localizer["CatalogScrollForMore"]'
+             data-loading-text='@Localizer["CatalogLoadingMore"]'
+             data-error-text='@Localizer["CatalogLoadMoreError"]'
+             data-complete-text='@Localizer["CatalogAllLoaded"]'
+             aria-live="polite">
+            <span class="loader-spinner" aria-hidden="true"></span>
+            <span data-loader-text>@(Model.HasNextPage ? Localizer["CatalogScrollForMore"] : Localizer["CatalogAllLoaded"])</span>
+        </div>
+    }
+}
+
+@section Scripts {
+    <script src="~/js/catalog.js" asp-append-version="true"></script>
+}
+
+@functions {
+    private static string FormatStorage(int storageGb)
+    {
+        return storageGb >= 1024 && storageGb % 1024 == 0
+            ? $"{storageGb / 1024} TB"
+            : $"{storageGb} GB";
+    }
+
+    private string ResultSummary()
+    {
+        return Model.HasActiveFilters
+            ? Localizer["CatalogSummaryFiltered", Model.SearchResult.TotalCount, Model.SearchResult.FilteredCount]
+            : Localizer["CatalogSummaryAll", Model.SearchResult.FilteredCount];
+    }
+
+    private string CategoryLabel(string category)
+    {
+        var key = CategoryResourceKey(category);
+        return key is null ? category : Localizer[key];
+    }
+
+    private static string? CategoryResourceKey(string category)
+    {
+        return category switch
+        {
+            "Ultrabook" => "CategoryUltrabook",
+            "Performance Laptop" => "CategoryPerformanceLaptop",
+            "Creator Laptop" => "CategoryCreatorLaptop",
+            "Student Laptop" => "CategoryStudentLaptop",
+            "Business Laptop" => "CategoryBusinessLaptop",
+            "Workstation" => "CategoryWorkstation",
+            _ => null
+        };
+    }
+
+    private string SortLabel(ProductSortOption sort)
+    {
+        return sort switch
+        {
+            ProductSortOption.PriceDesc => Localizer["CatalogSortNotePriceDesc"],
+            ProductSortOption.NameAsc => Localizer["CatalogSortNoteNameAsc"],
+            ProductSortOption.NameDesc => Localizer["CatalogSortNoteNameDesc"],
+            _ => Localizer["CatalogSortNotePriceAsc"]
+        };
+    }
+
+    private string RemoveFilterUrl(string filterName)
+    {
+        var values = new RouteValueDictionary();
+
+        if (filterName != "q" && !string.IsNullOrWhiteSpace(Model.Query.Term))
+        {
+            values["q"] = Model.Query.Term;
+        }
+
+        if (filterName != "category" && !string.IsNullOrWhiteSpace(Model.Query.Category))
+        {
+            values["category"] = Model.Query.Category;
+        }
+
+        if (filterName != "color" && !string.IsNullOrWhiteSpace(Model.Query.Color))
+        {
+            values["color"] = Model.Query.Color;
+        }
+
+        if (filterName != "memoryGb" && Model.Query.MemoryGb.HasValue)
+        {
+            values["memoryGb"] = Model.Query.MemoryGb.Value;
+        }
+
+        if (filterName != "storageGb" && Model.Query.StorageGb.HasValue)
+        {
+            values["storageGb"] = Model.Query.StorageGb.Value;
+        }
+
+        if (filterName != "inStockOnly" && Model.Query.InStockOnly)
+        {
+            values["inStockOnly"] = true;
+        }
+
+        if (Model.Query.Sort != ProductSortOption.PriceAsc)
+        {
+            values["sort"] = Model.Query.Sort;
+        }
+
+        return Url.Action("Index", "Products", values) ?? "/products";
+    }
+
+    private RouteValueDictionary CatalogRouteValues()
+    {
+        var values = new RouteValueDictionary();
+
+        if (!string.IsNullOrWhiteSpace(Model.Query.Term))
+        {
+            values["q"] = Model.Query.Term;
+        }
+
+        if (!string.IsNullOrWhiteSpace(Model.Query.Category))
+        {
+            values["category"] = Model.Query.Category;
+        }
+
+        if (!string.IsNullOrWhiteSpace(Model.Query.Color))
+        {
+            values["color"] = Model.Query.Color;
+        }
+
+        if (Model.Query.MemoryGb.HasValue)
+        {
+            values["memoryGb"] = Model.Query.MemoryGb.Value;
+        }
+
+        if (Model.Query.StorageGb.HasValue)
+        {
+            values["storageGb"] = Model.Query.StorageGb.Value;
+        }
+
+        if (Model.Query.InStockOnly)
+        {
+            values["inStockOnly"] = true;
+        }
+
+        if (Model.Query.Sort != ProductSortOption.PriceAsc)
+        {
+            values["sort"] = Model.Query.Sort;
+        }
+
+        if (Model.PageSize != 6)
+        {
+            values["pageSize"] = Model.PageSize;
+        }
+
+        return values;
+    }
+
+}

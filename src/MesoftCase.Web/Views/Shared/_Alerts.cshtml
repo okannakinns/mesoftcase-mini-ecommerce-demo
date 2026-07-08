@@ -1,0 +1,15 @@
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success alert-dismissible fade show app-alert" role="status" aria-live="polite">
+        @successMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label='@Localizer["AlertDismiss"]'></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger alert-dismissible fade show app-alert" role="alert" aria-live="assertive">
+        @errorMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label='@Localizer["AlertDismiss"]'></button>
+    </div>
+}

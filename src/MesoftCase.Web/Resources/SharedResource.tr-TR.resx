@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="NavProducts" xml:space="preserve"><value>Ürünler</value></data>
+  <data name="NavCart" xml:space="preserve"><value>Sepet</value></data>
+  <data name="SkipToContent" xml:space="preserve"><value>İçeriğe geç</value></data>
+  <data name="ToggleMenu" xml:space="preserve"><value>Menüyü aç veya kapat</value></data>
+  <data name="FooterDisclaimer" xml:space="preserve"><value>Demo fiyatlar ve stoklar yalnızca case çalışması içindir.</value></data>
+  <data name="LanguageSwitchLabel" xml:space="preserve"><value>Dil seçimi</value></data>
+  <data name="LanguageTurkish" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="LanguageEnglish" xml:space="preserve"><value>İngilizce</value></data>
+  <data name="CartBadgeAria" xml:space="preserve"><value>Sepette {0} ürün var</value></data>
+  <data name="AlertDismiss" xml:space="preserve"><value>Bildirimi kapat</value></data>
+  <data name="CatalogTitle" xml:space="preserve"><value>Sade, güçlü ve güvenli bir mini alışveriş deneyimi.</value></data>
+  <data name="CatalogEyebrow" xml:space="preserve"><value>Konfigüre edilebilir dizüstüler</value></data>
+  <data name="CatalogIntro" xml:space="preserve"><value>Renk ve donanım seçeneklerini seçin; fiyat, stok ve sepet doğrulaması her zaman sunucu tarafında yapılır.</value></data>
+  <data name="CatalogSearchLabel" xml:space="preserve"><value>Ürün arama ve filtreleme</value></data>
+  <data name="CatalogSearchField" xml:space="preserve"><value>Ürün ara</value></data>
+  <data name="CatalogSearchPlaceholder" xml:space="preserve"><value>Model, kategori, renk veya SKU</value></data>
+  <data name="CatalogCategory" xml:space="preserve"><value>Kategori</value></data>
+  <data name="CatalogAllCategories" xml:space="preserve"><value>Tüm kategoriler</value></data>
+  <data name="CatalogColor" xml:space="preserve"><value>Renk</value></data>
+  <data name="CatalogAllColors" xml:space="preserve"><value>Tüm renkler</value></data>
+  <data name="CatalogMemory" xml:space="preserve"><value>Bellek</value></data>
+  <data name="CatalogAllMemory" xml:space="preserve"><value>Tüm bellekler</value></data>
+  <data name="CatalogStorage" xml:space="preserve"><value>Depolama</value></data>
+  <data name="CatalogAllStorage" xml:space="preserve"><value>Tüm depolamalar</value></data>
+  <data name="CatalogSort" xml:space="preserve"><value>Sıralama</value></data>
+  <data name="CatalogSortPriceAsc" xml:space="preserve"><value>Önce en düşük fiyat</value></data>
+  <data name="CatalogSortPriceDesc" xml:space="preserve"><value>Önce en yüksek fiyat</value></data>
+  <data name="CatalogSortNameAsc" xml:space="preserve"><value>Ada göre A-Z</value></data>
+  <data name="CatalogSortNameDesc" xml:space="preserve"><value>Ada göre Z-A</value></data>
+  <data name="CatalogInStockOnly" xml:space="preserve"><value>Yalnızca stokta olanlar</value></data>
+  <data name="CatalogSearchButton" xml:space="preserve"><value>Ara ve filtrele</value></data>
+  <data name="CatalogClearButton" xml:space="preserve"><value>Temizle</value></data>
+  <data name="CatalogLoadErrorTitle" xml:space="preserve"><value>Ürünler yüklenemedi</value></data>
+  <data name="CatalogActiveFilters" xml:space="preserve"><value>Aktif filtreler</value></data>
+  <data name="CatalogSearchChip" xml:space="preserve"><value>Arama: {0}</value></data>
+  <data name="CatalogCategoryChip" xml:space="preserve"><value>Kategori: {0}</value></data>
+  <data name="CatalogColorChip" xml:space="preserve"><value>Renk: {0}</value></data>
+  <data name="CatalogMemoryChip" xml:space="preserve"><value>Bellek: {0} GB</value></data>
+  <data name="CatalogStorageChip" xml:space="preserve"><value>Depolama: {0}</value></data>
+  <data name="CatalogInStockChip" xml:space="preserve"><value>Stokta var</value></data>
+  <data name="CatalogRemoveSearchFilter" xml:space="preserve"><value>Arama filtresini kaldır</value></data>
+  <data name="CatalogRemoveCategoryFilter" xml:space="preserve"><value>Kategori filtresini kaldır</value></data>
+  <data name="CatalogRemoveColorFilter" xml:space="preserve"><value>Renk filtresini kaldır</value></data>
+  <data name="CatalogRemoveMemoryFilter" xml:space="preserve"><value>Bellek filtresini kaldır</value></data>
+  <data name="CatalogRemoveStorageFilter" xml:space="preserve"><value>Depolama filtresini kaldır</value></data>
+  <data name="CatalogRemoveStockFilter" xml:space="preserve"><value>Stok filtresini kaldır</value></data>
+  <data name="CatalogNoFilteredProductsTitle" xml:space="preserve"><value>Aramana uygun ürün bulunamadı</value></data>
+  <data name="CatalogNoProductsTitle" xml:space="preserve"><value>Henüz ürün yok</value></data>
+  <data name="CatalogNoFilteredProductsBody" xml:space="preserve"><value>Filtreleri sadeleştirerek veya arama terimini değiştirerek tekrar deneyin.</value></data>
+  <data name="CatalogNoProductsBody" xml:space="preserve"><value>Katalog şu anda boş görünüyor. Daha sonra tekrar kontrol edin.</value></data>
+  <data name="CatalogClearFilters" xml:space="preserve"><value>Filtreleri temizle</value></data>
+  <data name="CatalogProductList" xml:space="preserve"><value>Ürün listesi</value></data>
+  <data name="CatalogProductImageAlt" xml:space="preserve"><value>{0} ürün görseli</value></data>
+  <data name="CatalogStartingPrice" xml:space="preserve"><value>Başlangıç fiyatı</value></data>
+  <data name="CatalogColorCount" xml:space="preserve"><value>Renk</value></data>
+  <data name="CatalogColorCountValue" xml:space="preserve"><value>{0} seçenek</value></data>
+  <data name="CatalogStock" xml:space="preserve"><value>Stok</value></data>
+  <data name="CatalogInStock" xml:space="preserve"><value>Var</value></data>
+  <data name="CatalogOutOfStock" xml:space="preserve"><value>Tükendi</value></data>
+  <data name="CatalogViewDetails" xml:space="preserve"><value>Detayları görüntüle</value></data>
+  <data name="CatalogScrollForMore" xml:space="preserve"><value>Daha fazla ürün için aşağı kaydırın.</value></data>
+  <data name="CatalogLoadingMore" xml:space="preserve"><value>Ürünler yükleniyor...</value></data>
+  <data name="CatalogAllLoaded" xml:space="preserve"><value>Tüm ürünler yüklendi.</value></data>
+  <data name="CatalogLoadMoreError" xml:space="preserve"><value>Yeni ürünler yüklenemedi.</value></data>
+  <data name="CatalogSummaryFiltered" xml:space="preserve"><value>{0} ürün içinde {1} sonuç</value></data>
+  <data name="CatalogSummaryAll" xml:space="preserve"><value>{0} ürün</value></data>
+  <data name="CatalogSortNotePriceAsc" xml:space="preserve"><value>Düşük fiyattan yükseğe sıralı</value></data>
+  <data name="CatalogSortNotePriceDesc" xml:space="preserve"><value>Yüksek fiyattan düşüğe sıralı</value></data>
+  <data name="CatalogSortNoteNameAsc" xml:space="preserve"><value>Ada göre A-Z sıralı</value></data>
+  <data name="CatalogSortNoteNameDesc" xml:space="preserve"><value>Ada göre Z-A sıralı</value></data>
+  <data name="ProductNavigation" xml:space="preserve"><value>Ürün navigasyonu</value></data>
+  <data name="ProductBackToProducts" xml:space="preserve"><value>Ürünlere dön</value></data>
+  <data name="ProductImageLabel" xml:space="preserve"><value>{0} görseli</value></data>
+  <data name="ProductSelectedImageAlt" xml:space="preserve"><value>{0} seçili konfigürasyon görseli</value></data>
+  <data name="ProductNoConfigurations" xml:space="preserve"><value>Bu ürün için kullanılabilir konfigürasyon bulunamadı.</value></data>
+  <data name="ProductCurrentPrice" xml:space="preserve"><value>Güncel fiyat</value></data>
+  <data name="ProductColorLegend" xml:space="preserve"><value>Renk</value></data>
+  <data name="ProductColorSelection" xml:space="preserve"><value>Renk seçimi</value></data>
+  <data name="ProductConfigurationLegend" xml:space="preserve"><value>Konfigürasyon</value></data>
+  <data name="ProductConfigurationSelection" xml:space="preserve"><value>Bellek ve depolama seçimi</value></data>
+  <data name="ProductQuantity" xml:space="preserve"><value>Adet</value></data>
+  <data name="ProductAddToCart" xml:space="preserve"><value>Sepete ekle</value></data>
+  <data name="CartTitle" xml:space="preserve"><value>Sepetiniz</value></data>
+  <data name="CartEyebrow" xml:space="preserve"><value>Alışveriş sepeti</value></data>
+  <data name="CartContinueShopping" xml:space="preserve"><value>Alışverişe devam et</value></data>
+  <data name="CartEmptyTitle" xml:space="preserve"><value>Sepetiniz boş</value></data>
+  <data name="CartEmptyBody" xml:space="preserve"><value>Renk ve donanım seçeneklerini belirleyip ilk NovaBook konfigürasyonunuzu sepete ekleyebilirsiniz.</value></data>
+  <data name="CartBrowseProducts" xml:space="preserve"><value>Ürünleri incele</value></data>
+  <data name="CartItemsLabel" xml:space="preserve"><value>Sepet ürünleri</value></data>
+  <data name="CartItemImageAlt" xml:space="preserve"><value>{0} {1} konfigürasyon görseli</value></data>
+  <data name="CartUnitPrice" xml:space="preserve"><value>Birim fiyat</value></data>
+  <data name="CartLineTotal" xml:space="preserve"><value>Satır toplamı</value></data>
+  <data name="CartQuantityControls" xml:space="preserve"><value>{0} adet kontrolleri</value></data>
+  <data name="CartDecreaseQuantity" xml:space="preserve"><value>Adedi azalt</value></data>
+  <data name="CartIncreaseQuantity" xml:space="preserve"><value>Adedi artır</value></data>
+  <data name="CartCurrentQuantity" xml:space="preserve"><value>Mevcut adet</value></data>
+  <data name="CartRemove" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="CartSummaryTitle" xml:space="preserve"><value>Sipariş özeti</value></data>
+  <data name="CartTotalUnits" xml:space="preserve"><value>Toplam adet</value></data>
+  <data name="CartSubtotal" xml:space="preserve"><value>Ara toplam</value></data>
+  <data name="CartGrandTotal" xml:space="preserve"><value>Genel toplam</value></data>
+  <data name="CartPurchase" xml:space="preserve"><value>Satın Al</value></data>
+  <data name="CartCheckoutNote" xml:space="preserve"><value>Ödeme entegrasyonu yoktur; bu buton case kapsamında satın almayı simüle eder.</value></data>
+  <data name="CartClear" xml:space="preserve"><value>Sepeti temizle</value></data>
+  <data name="CartWarningMissingProductRemoved" xml:space="preserve"><value>Sepetteki bir ürün artık mevcut olmadığı için kaldırıldı.</value></data>
+  <data name="CartWarningMissingVariantRemoved" xml:space="preserve"><value>{0} için seçili konfigürasyon artık mevcut değil ve sepetten kaldırıldı.</value></data>
+  <data name="CartWarningOutOfStockRemoved" xml:space="preserve"><value>{0} - {1} artık stokta olmadığı için sepetten kaldırıldı.</value></data>
+  <data name="CartWarningQuantityAdjusted" xml:space="preserve"><value>{0} - {1} adedi güncel stok sınırına göre {2} olarak ayarlandı.</value></data>
+  <data name="NotFoundTitle" xml:space="preserve"><value>Ürün bulunamadı</value></data>
+  <data name="NotFoundBody" xml:space="preserve"><value>Aradığınız ürün katalogda yer almıyor veya kaldırılmış olabilir.</value></data>
+  <data name="NotFoundProductCode" xml:space="preserve"><value>Ürün kodu:</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Bir sorun oluştu</value></data>
+  <data name="ErrorEyebrow" xml:space="preserve"><value>Hata {0}</value></data>
+  <data name="ErrorHeading" xml:space="preserve"><value>Bir şey yolunda gitmedi.</value></data>
+  <data name="ErrorRequestId" xml:space="preserve"><value>İstek kodu:</value></data>
+  <data name="BackToProducts" xml:space="preserve"><value>Ürünlere dön</value></data>
+  <data name="CategoryUltrabook" xml:space="preserve"><value>Ultrabook</value></data>
+  <data name="CategoryPerformanceLaptop" xml:space="preserve"><value>Performans Dizüstü</value></data>
+  <data name="CategoryCreatorLaptop" xml:space="preserve"><value>İçerik Üretimi Dizüstü</value></data>
+  <data name="CategoryStudentLaptop" xml:space="preserve"><value>Öğrenci Dizüstü</value></data>
+  <data name="CategoryBusinessLaptop" xml:space="preserve"><value>İş Dizüstü</value></data>
+  <data name="CategoryWorkstation" xml:space="preserve"><value>İş İstasyonu</value></data>
+  <data name="ProductShortNovaBookAir13" xml:space="preserve"><value>Hafif gövde, uzun pil ömrü ve günlük üretkenlik için dengeli performans.</value></data>
+  <data name="ProductDescriptionNovaBookAir13" xml:space="preserve"><value>NovaBook Air 13, sessiz çalışma, taşınabilir gövde ve parlak ekranı bir araya getiren premium görünümlü bir demo dizüstü bilgisayardır. Fiyatlar ve stoklar yalnızca bu case çalışması için örnek veridir.</value></data>
+  <data name="ProductShortNovaBookPro14" xml:space="preserve"><value>Daha güçlü işlem gücü, geniş bellek seçenekleri ve profesyonel iş akışları.</value></data>
+  <data name="ProductDescriptionNovaBookPro14" xml:space="preserve"><value>NovaBook Pro 14, tasarım, yazılım geliştirme ve ağır çoklu görev senaryoları için daha güçlü bir demo konfigüratör deneyimi sunar. Fiyatlar ve stoklar yalnızca örnek case verisidir.</value></data>
+  <data name="ProductShortNovaBookStudio16" xml:space="preserve"><value>Geniş ekran, güçlü bellek ve yaratıcı üretim işleri için dengeli performans.</value></data>
+  <data name="ProductDescriptionNovaBookStudio16" xml:space="preserve"><value>NovaBook Studio 16, video düzenleme, tasarım ve çoklu pencere akışları için hazırlanmış geniş ekranlı demo dizüstü bilgisayardır.</value></data>
+  <data name="ProductShortNovaBookGo12" xml:space="preserve"><value>Taşınabilir gövde, temel üretkenlik ve öğrenciler için sade kullanım.</value></data>
+  <data name="ProductDescriptionNovaBookGo12" xml:space="preserve"><value>NovaBook Go 12, hafif işler, not alma ve günlük web kullanımı için tasarlanmış kompakt demo cihazdır.</value></data>
+  <data name="ProductShortNovaBookBusiness14" xml:space="preserve"><value>Kurumsal işler, toplantılar ve güvenilir günlük performans için dengeli seçenek.</value></data>
+  <data name="ProductDescriptionNovaBookBusiness14" xml:space="preserve"><value>NovaBook Business 14, uzun çalışma günleri ve ofis üretkenliği için sade, güven veren bir demo modeldir.</value></data>
+  <data name="ProductShortNovaBookMax16" xml:space="preserve"><value>Ağır çoklu görev, yüksek bellek ve profesyonel performans için üst seviye model.</value></data>
+  <data name="ProductDescriptionNovaBookMax16" xml:space="preserve"><value>NovaBook Max 16, yoğun yazılım geliştirme, analiz ve üretim işleri için güçlü bir demo konfigürasyon ailesi sunar.</value></data>
+  <data name="ProductShortNovaBookLite14" xml:space="preserve"><value>İnce tasarım, uygun fiyat ve günlük işler için pratik bir ultrabook.</value></data>
+  <data name="ProductDescriptionNovaBookLite14" xml:space="preserve"><value>NovaBook Lite 14, temel üretkenlik ve taşınabilirlik odağında hazırlanmış sade bir demo dizüstü bilgisayardır.</value></data>
+  <data name="ProductShortNovaBookFlex13" xml:space="preserve"><value>Esnek kullanım, hafif gövde ve mobil çalışma için kompakt yapı.</value></data>
+  <data name="ProductDescriptionNovaBookFlex13" xml:space="preserve"><value>NovaBook Flex 13, toplantılar, sunumlar ve hareketli çalışma düzenleri için kurgulanmış kompakt demo modeldir.</value></data>
+  <data name="ProductShortNovaBookDev15" xml:space="preserve"><value>Geliştiriciler için güçlü işlem, yüksek bellek ve geniş depolama.</value></data>
+  <data name="ProductDescriptionNovaBookDev15" xml:space="preserve"><value>NovaBook Dev 15, kodlama, local servisler ve çoklu geliştirme araçları için tasarlanmış güçlü demo cihazıdır.</value></data>
+  <data name="ProductShortNovaBookEdit15" xml:space="preserve"><value>Fotoğraf, video ve görsel üretim işleri için renk odaklı yaratıcı model.</value></data>
+  <data name="ProductDescriptionNovaBookEdit15" xml:space="preserve"><value>NovaBook Edit 15, yaratıcı iş akışları ve geniş depolama ihtiyacı olan kullanıcılar için kurgulanmış demo üründür.</value></data>
+  <data name="ProductShortNovaBookMini11" xml:space="preserve"><value>Çok hafif gövde ve temel günlük kullanım için minimal seçenek.</value></data>
+  <data name="ProductDescriptionNovaBookMini11" xml:space="preserve"><value>NovaBook Mini 11, not alma, web ve taşınabilir kullanım için düşük ağırlıklı demo modeldir.</value></data>
+  <data name="ProductShortNovaBookWorkstation17" xml:space="preserve"><value>Büyük ekran, yüksek bellek ve ağır profesyonel işler için güçlü istasyon.</value></data>
+  <data name="ProductDescriptionNovaBookWorkstation17" xml:space="preserve"><value>NovaBook Workstation 17, analiz, modelleme ve yaratıcı üretim işlerinde yüksek kaynak ihtiyacı olan senaryolar için demo üründür.</value></data>
+</root>

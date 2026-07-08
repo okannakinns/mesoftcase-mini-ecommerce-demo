@@ -1,0 +1,110 @@
+@using System.Globalization
+@model CartViewModel
+@{
+    ViewData["Title"] = Localizer["NavCart"];
+    var culture = CultureInfo.CurrentCulture;
+}
+
+<section class="cart-header" aria-labelledby="cart-title">
+    <div>
+        <p class="eyebrow">@Localizer["CartEyebrow"]</p>
+        <h1 id="cart-title">@Localizer["CartTitle"]</h1>
+    </div>
+    <a class="btn btn-outline-dark" asp-controller="Products" asp-action="Index">@Localizer["CartContinueShopping"]</a>
+</section>
+
+@foreach (var warning in Model.Cart.Warnings)
+{
+    <div class="alert alert-warning" role="status" aria-live="polite">@Localizer[warning.ResourceKey, warning.Args.ToArray()]</div>
+}
+
+@if (Model.Cart.IsEmpty)
+{
+    <section class="state-panel">
+        <h2>@Localizer["CartEmptyTitle"]</h2>
+        <p>@Localizer["CartEmptyBody"]</p>
+        <a class="btn btn-dark" asp-controller="Products" asp-action="Index">@Localizer["CartBrowseProducts"]</a>
+    </section>
+}
+else
+{
+    <div class="cart-layout">
+        <section class="cart-items" aria-label='@Localizer["CartItemsLabel"]'>
+            @foreach (var item in Model.Cart.Items)
+            {
+                <article class="cart-item">
+                    <img src="@item.ImagePath"
+                         alt='@Localizer["CartItemImageAlt", item.ProductName, item.ColorName]'
+                         onerror="this.src='/images/products/fallback.svg'" />
+                    <div class="cart-item-main">
+                        <div>
+                            <h2>@item.ProductName</h2>
+                            <p>@item.ColorName · @item.ConfigurationLabel</p>
+                            <p class="sku">@item.Sku</p>
+                        </div>
+                        <dl class="cart-price-meta">
+                            <div>
+                                <dt>@Localizer["CartUnitPrice"]</dt>
+                                <dd>@item.UnitPrice.ToString("C0", culture)</dd>
+                            </div>
+                            <div>
+                                <dt>@Localizer["CartLineTotal"]</dt>
+                                <dd>@item.LineTotal.ToString("C0", culture)</dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <div class="cart-actions">
+                        <div class="quantity-controls" aria-label='@Localizer["CartQuantityControls", item.ProductName]'>
+                            <form asp-controller="Cart" asp-action="UpdateQuantity" asp-route-variantId="@item.VariantId" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="Quantity" value="@(item.Quantity - 1)" />
+                                <button type="submit" class="quantity-button" disabled="@(!item.CanDecrease)" aria-label='@Localizer["CartDecreaseQuantity"]'>−</button>
+                            </form>
+                            <span class="quantity-value" aria-label='@Localizer["CartCurrentQuantity"]'>@item.Quantity</span>
+                            <form asp-controller="Cart" asp-action="UpdateQuantity" asp-route-variantId="@item.VariantId" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="Quantity" value="@(item.Quantity + 1)" />
+                                <button type="submit" class="quantity-button" disabled="@(!item.CanIncrease)" aria-label='@Localizer["CartIncreaseQuantity"]'>+</button>
+                            </form>
+                        </div>
+                        <form asp-controller="Cart" asp-action="Remove" asp-route-variantId="@item.VariantId" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-link danger-link">@Localizer["CartRemove"]</button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </section>
+
+        <aside class="order-summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">@Localizer["CartSummaryTitle"]</h2>
+            <dl>
+                <div>
+                    <dt>@Localizer["CartTotalUnits"]</dt>
+                    <dd>@Model.Cart.TotalUnits</dd>
+                </div>
+                <div>
+                    <dt>@Localizer["CartSubtotal"]</dt>
+                    <dd>@Model.Cart.Subtotal.ToString("C0", culture)</dd>
+                </div>
+                <div class="summary-total">
+                    <dt>@Localizer["CartGrandTotal"]</dt>
+                    <dd>@Model.Cart.GrandTotal.ToString("C0", culture)</dd>
+                </div>
+            </dl>
+            <form asp-controller="Cart" asp-action="Purchase" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-dark w-100 purchase-button">@Localizer["CartPurchase"]</button>
+            </form>
+            <p class="checkout-note">@Localizer["CartCheckoutNote"]</p>
+            <form asp-controller="Cart" asp-action="Clear" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-outline-dark w-100">@Localizer["CartClear"]</button>
+            </form>
+        </aside>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/cart.js" asp-append-version="true"></script>
+}

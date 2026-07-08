@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">NovaBook Air 13 Silver</title>
+  <desc id="desc">Silver renkli ince dizüstü bilgisayar illüstrasyonu</desc>
+  <rect width="1200" height="900" fill="#f0f2f4"/>
+  <circle cx="300" cy="210" r="160" fill="#ffffff" opacity=".72"/>
+  <circle cx="940" cy="700" r="210" fill="#e2e6ea" opacity=".75"/>
+  <g transform="translate(185 220)">
+    <rect x="145" y="30" width="620" height="410" rx="34" fill="#cfd4da"/>
+    <rect x="178" y="64" width="554" height="342" rx="18" fill="#17181b"/>
+    <rect x="218" y="102" width="474" height="266" rx="14" fill="#f8fafb"/>
+    <path d="M64 492h804l72 96c9 13 0 30-16 30H8c-16 0-25-18-16-31l72-95z" fill="#d8dbe0"/>
+    <path d="M142 516h650l25 34H117l25-34z" fill="#edf0f2"/>
+    <path d="M372 568h198l-12 21H385l-13-21z" fill="#bcc3ca"/>
+  </g>
+</svg>

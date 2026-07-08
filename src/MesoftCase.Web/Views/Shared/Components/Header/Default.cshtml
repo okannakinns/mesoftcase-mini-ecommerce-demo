@@ -1,0 +1,50 @@
+@using System.Globalization
+@using MesoftCase.Web.Features.Layout
+@model HeaderViewModel
+
+<a class="skip-link" href="#main-content">@Localizer["SkipToContent"]</a>
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand brand-mark" asp-controller="Products" asp-action="Index" aria-label='MesoftCase @Localizer["NavProducts"]'>
+                <span class="brand-dot" aria-hidden="true"></span>
+                MesoftCase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation"
+                    aria-expanded="false" aria-label='@Localizer["ToggleMenu"]'>
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div id="mainNavigation" class="navbar-collapse collapse">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Products" asp-action="Index">@Localizer["NavProducts"]</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link cart-nav-link" asp-controller="Cart" asp-action="Index">
+                            @Localizer["NavCart"]
+                            @await Component.InvokeAsync("CartBadge")
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="language-switch" role="group" aria-label='@Localizer["LanguageSwitchLabel"]'>
+                            <a class="language-option @(Model.IsTurkish ? "is-active" : string.Empty)"
+                               asp-controller="Culture"
+                               asp-action="Set"
+                               asp-route-culture="tr-TR"
+                               asp-route-returnUrl="@Model.ReturnUrl"
+                               aria-current="@(Model.IsTurkish ? "true" : null)"
+                               aria-label='@Localizer["LanguageTurkish"]'>TR</a>
+                            <a class="language-option @(Model.IsEnglish ? "is-active" : string.Empty)"
+                               asp-controller="Culture"
+                               asp-action="Set"
+                               asp-route-culture="en-US"
+                               asp-route-returnUrl="@Model.ReturnUrl"
+                               aria-current="@(Model.IsEnglish ? "true" : null)"
+                               aria-label='@Localizer["LanguageEnglish"]'>EN</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

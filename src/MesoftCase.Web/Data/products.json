@@ -1,0 +1,458 @@
+[
+  {
+    "id": "11111111-1111-1111-1111-111111111111",
+    "name": "NovaBook Air 13",
+    "slug": "novabook-air-13",
+    "shortDescription": "Hafif gövde, uzun pil ömrü ve günlük üretkenlik için dengeli performans.",
+    "description": "NovaBook Air 13, sessiz çalışma, taşınabilir gövde ve parlak ekranı bir araya getiren premium görünümlü bir demo dizüstü bilgisayardır. Fiyatlar ve stoklar yalnızca bu case çalışması için örnek veridir.",
+    "category": "Ultrabook",
+    "variants": [
+      {
+        "id": "11111111-1111-1111-1111-111111111101",
+        "productId": "11111111-1111-1111-1111-111111111111",
+        "sku": "NBA13-SLV-16-512",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 16,
+        "storageGb": 512,
+        "price": 42999,
+        "stock": 7,
+        "imagePath": "/images/products/novabook-air-silver.svg"
+      },
+      {
+        "id": "11111111-1111-1111-1111-111111111102",
+        "productId": "11111111-1111-1111-1111-111111111111",
+        "sku": "NBA13-SLV-24-1024",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 24,
+        "storageGb": 1024,
+        "price": 51999,
+        "stock": 4,
+        "imagePath": "/images/products/novabook-air-silver.svg"
+      },
+      {
+        "id": "11111111-1111-1111-1111-111111111103",
+        "productId": "11111111-1111-1111-1111-111111111111",
+        "sku": "NBA13-MID-16-512",
+        "colorName": "Midnight",
+        "colorHex": "#30343b",
+        "memoryGb": 16,
+        "storageGb": 512,
+        "price": 44999,
+        "stock": 5,
+        "imagePath": "/images/products/novabook-air-midnight.svg"
+      },
+      {
+        "id": "11111111-1111-1111-1111-111111111104",
+        "productId": "11111111-1111-1111-1111-111111111111",
+        "sku": "NBA13-MID-24-1024",
+        "colorName": "Midnight",
+        "colorHex": "#30343b",
+        "memoryGb": 24,
+        "storageGb": 1024,
+        "price": 53999,
+        "stock": 2,
+        "imagePath": "/images/products/novabook-air-midnight.svg"
+      }
+    ]
+  },
+  {
+    "id": "22222222-2222-2222-2222-222222222222",
+    "name": "NovaBook Pro 14",
+    "slug": "novabook-pro-14",
+    "shortDescription": "Daha güçlü işlem gücü, geniş bellek seçenekleri ve profesyonel iş akışları.",
+    "description": "NovaBook Pro 14, tasarım, yazılım geliştirme ve ağır çoklu görev senaryoları için daha güçlü bir demo konfigüratör deneyimi sunar. Fiyatlar ve stoklar yalnızca örnek case verisidir.",
+    "category": "Performance Laptop",
+    "variants": [
+      {
+        "id": "22222222-2222-2222-2222-222222222201",
+        "productId": "22222222-2222-2222-2222-222222222222",
+        "sku": "NBP14-SLV-18-512",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 18,
+        "storageGb": 512,
+        "price": 64999,
+        "stock": 6,
+        "imagePath": "/images/products/novabook-pro-silver.svg"
+      },
+      {
+        "id": "22222222-2222-2222-2222-222222222202",
+        "productId": "22222222-2222-2222-2222-222222222222",
+        "sku": "NBP14-SLV-36-1024",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 36,
+        "storageGb": 1024,
+        "price": 81999,
+        "stock": 3,
+        "imagePath": "/images/products/novabook-pro-silver.svg"
+      },
+      {
+        "id": "22222222-2222-2222-2222-222222222203",
+        "productId": "22222222-2222-2222-2222-222222222222",
+        "sku": "NBP14-BLK-18-512",
+        "colorName": "Space Black",
+        "colorHex": "#1f2228",
+        "memoryGb": 18,
+        "storageGb": 512,
+        "price": 67999,
+        "stock": 5,
+        "imagePath": "/images/products/novabook-pro-space-black.svg"
+      },
+      {
+        "id": "22222222-2222-2222-2222-222222222204",
+        "productId": "22222222-2222-2222-2222-222222222222",
+        "sku": "NBP14-BLK-36-1024",
+        "colorName": "Space Black",
+        "colorHex": "#1f2228",
+        "memoryGb": 36,
+        "storageGb": 1024,
+        "price": 84999,
+        "stock": 1,
+        "imagePath": "/images/products/novabook-pro-space-black.svg"
+      }
+    ]
+  },
+  {
+    "id": "33333333-3333-3333-3333-333333333333",
+    "name": "NovaBook Studio 16",
+    "slug": "novabook-studio-16",
+    "shortDescription": "Geniş ekran, güçlü bellek ve yaratıcı üretim işleri için dengeli performans.",
+    "description": "NovaBook Studio 16, video düzenleme, tasarım ve çoklu pencere akışları için hazırlanmış geniş ekranlı demo dizüstü bilgisayardır.",
+    "category": "Creator Laptop",
+    "variants": [
+      {
+        "id": "33333333-3333-3333-3333-333333333301",
+        "productId": "33333333-3333-3333-3333-333333333333",
+        "sku": "NBS16-SLV-32-1024",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 32,
+        "storageGb": 1024,
+        "price": 72999,
+        "stock": 4,
+        "imagePath": "/images/products/novabook-pro-silver.svg"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333302",
+        "productId": "33333333-3333-3333-3333-333333333333",
+        "sku": "NBS16-BLK-48-2048",
+        "colorName": "Space Black",
+        "colorHex": "#1f2228",
+        "memoryGb": 48,
+        "storageGb": 2048,
+        "price": 94999,
+        "stock": 2,
+        "imagePath": "/images/products/novabook-pro-space-black.svg"
+      }
+    ]
+  },
+  {
+    "id": "44444444-4444-4444-4444-444444444444",
+    "name": "NovaBook Go 12",
+    "slug": "novabook-go-12",
+    "shortDescription": "Taşınabilir gövde, temel üretkenlik ve öğrenciler için sade kullanım.",
+    "description": "NovaBook Go 12, hafif işler, not alma ve günlük web kullanımı için tasarlanmış kompakt demo cihazdır.",
+    "category": "Student Laptop",
+    "variants": [
+      {
+        "id": "44444444-4444-4444-4444-444444444401",
+        "productId": "44444444-4444-4444-4444-444444444444",
+        "sku": "NBG12-SLV-8-256",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 8,
+        "storageGb": 256,
+        "price": 24999,
+        "stock": 8,
+        "imagePath": "/images/products/novabook-air-silver.svg"
+      },
+      {
+        "id": "44444444-4444-4444-4444-444444444402",
+        "productId": "44444444-4444-4444-4444-444444444444",
+        "sku": "NBG12-MID-16-512",
+        "colorName": "Midnight",
+        "colorHex": "#30343b",
+        "memoryGb": 16,
+        "storageGb": 512,
+        "price": 32999,
+        "stock": 5,
+        "imagePath": "/images/products/novabook-air-midnight.svg"
+      }
+    ]
+  },
+  {
+    "id": "55555555-5555-5555-5555-555555555555",
+    "name": "NovaBook Business 14",
+    "slug": "novabook-business-14",
+    "shortDescription": "Kurumsal işler, toplantılar ve güvenilir günlük performans için dengeli seçenek.",
+    "description": "NovaBook Business 14, uzun çalışma günleri ve ofis üretkenliği için sade, güven veren bir demo modeldir.",
+    "category": "Business Laptop",
+    "variants": [
+      {
+        "id": "55555555-5555-5555-5555-555555555501",
+        "productId": "55555555-5555-5555-5555-555555555555",
+        "sku": "NBB14-SLV-16-512",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 16,
+        "storageGb": 512,
+        "price": 46999,
+        "stock": 6,
+        "imagePath": "/images/products/novabook-air-silver.svg"
+      },
+      {
+        "id": "55555555-5555-5555-5555-555555555502",
+        "productId": "55555555-5555-5555-5555-555555555555",
+        "sku": "NBB14-MID-24-1024",
+        "colorName": "Midnight",
+        "colorHex": "#30343b",
+        "memoryGb": 24,
+        "storageGb": 1024,
+        "price": 58999,
+        "stock": 3,
+        "imagePath": "/images/products/novabook-air-midnight.svg"
+      }
+    ]
+  },
+  {
+    "id": "66666666-6666-6666-6666-666666666666",
+    "name": "NovaBook Max 16",
+    "slug": "novabook-max-16",
+    "shortDescription": "Ağır çoklu görev, yüksek bellek ve profesyonel performans için üst seviye model.",
+    "description": "NovaBook Max 16, yoğun yazılım geliştirme, analiz ve üretim işleri için güçlü bir demo konfigürasyon ailesi sunar.",
+    "category": "Performance Laptop",
+    "variants": [
+      {
+        "id": "66666666-6666-6666-6666-666666666601",
+        "productId": "66666666-6666-6666-6666-666666666666",
+        "sku": "NBM16-BLK-48-1024",
+        "colorName": "Space Black",
+        "colorHex": "#1f2228",
+        "memoryGb": 48,
+        "storageGb": 1024,
+        "price": 99999,
+        "stock": 3,
+        "imagePath": "/images/products/novabook-pro-space-black.svg"
+      },
+      {
+        "id": "66666666-6666-6666-6666-666666666602",
+        "productId": "66666666-6666-6666-6666-666666666666",
+        "sku": "NBM16-SLV-64-2048",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 64,
+        "storageGb": 2048,
+        "price": 119999,
+        "stock": 1,
+        "imagePath": "/images/products/novabook-pro-silver.svg"
+      }
+    ]
+  },
+  {
+    "id": "77777777-7777-7777-7777-777777777777",
+    "name": "NovaBook Lite 14",
+    "slug": "novabook-lite-14",
+    "shortDescription": "İnce tasarım, uygun fiyat ve günlük işler için pratik bir ultrabook.",
+    "description": "NovaBook Lite 14, temel üretkenlik ve taşınabilirlik odağında hazırlanmış sade bir demo dizüstü bilgisayardır.",
+    "category": "Ultrabook",
+    "variants": [
+      {
+        "id": "77777777-7777-7777-7777-777777777701",
+        "productId": "77777777-7777-7777-7777-777777777777",
+        "sku": "NBL14-SLV-16-512",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 16,
+        "storageGb": 512,
+        "price": 38999,
+        "stock": 7,
+        "imagePath": "/images/products/novabook-air-silver.svg"
+      },
+      {
+        "id": "77777777-7777-7777-7777-777777777702",
+        "productId": "77777777-7777-7777-7777-777777777777",
+        "sku": "NBL14-MID-16-1024",
+        "colorName": "Midnight",
+        "colorHex": "#30343b",
+        "memoryGb": 16,
+        "storageGb": 1024,
+        "price": 44999,
+        "stock": 4,
+        "imagePath": "/images/products/novabook-air-midnight.svg"
+      }
+    ]
+  },
+  {
+    "id": "88888888-8888-8888-8888-888888888888",
+    "name": "NovaBook Flex 13",
+    "slug": "novabook-flex-13",
+    "shortDescription": "Esnek kullanım, hafif gövde ve mobil çalışma için kompakt yapı.",
+    "description": "NovaBook Flex 13, toplantılar, sunumlar ve hareketli çalışma düzenleri için kurgulanmış kompakt demo modeldir.",
+    "category": "Business Laptop",
+    "variants": [
+      {
+        "id": "88888888-8888-8888-8888-888888888801",
+        "productId": "88888888-8888-8888-8888-888888888888",
+        "sku": "NBF13-SLV-16-512",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 16,
+        "storageGb": 512,
+        "price": 52999,
+        "stock": 4,
+        "imagePath": "/images/products/novabook-air-silver.svg"
+      },
+      {
+        "id": "88888888-8888-8888-8888-888888888802",
+        "productId": "88888888-8888-8888-8888-888888888888",
+        "sku": "NBF13-MID-24-1024",
+        "colorName": "Midnight",
+        "colorHex": "#30343b",
+        "memoryGb": 24,
+        "storageGb": 1024,
+        "price": 63999,
+        "stock": 2,
+        "imagePath": "/images/products/novabook-air-midnight.svg"
+      }
+    ]
+  },
+  {
+    "id": "99999999-9999-9999-9999-999999999999",
+    "name": "NovaBook Dev 15",
+    "slug": "novabook-dev-15",
+    "shortDescription": "Geliştiriciler için güçlü işlem, yüksek bellek ve geniş depolama.",
+    "description": "NovaBook Dev 15, kodlama, local servisler ve çoklu geliştirme araçları için tasarlanmış güçlü demo cihazıdır.",
+    "category": "Performance Laptop",
+    "variants": [
+      {
+        "id": "99999999-9999-9999-9999-999999999901",
+        "productId": "99999999-9999-9999-9999-999999999999",
+        "sku": "NBD15-BLK-36-1024",
+        "colorName": "Space Black",
+        "colorHex": "#1f2228",
+        "memoryGb": 36,
+        "storageGb": 1024,
+        "price": 78999,
+        "stock": 4,
+        "imagePath": "/images/products/novabook-pro-space-black.svg"
+      },
+      {
+        "id": "99999999-9999-9999-9999-999999999902",
+        "productId": "99999999-9999-9999-9999-999999999999",
+        "sku": "NBD15-SLV-48-2048",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 48,
+        "storageGb": 2048,
+        "price": 96999,
+        "stock": 2,
+        "imagePath": "/images/products/novabook-pro-silver.svg"
+      }
+    ]
+  },
+  {
+    "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "name": "NovaBook Edit 15",
+    "slug": "novabook-edit-15",
+    "shortDescription": "Fotoğraf, video ve görsel üretim işleri için renk odaklı yaratıcı model.",
+    "description": "NovaBook Edit 15, yaratıcı iş akışları ve geniş depolama ihtiyacı olan kullanıcılar için kurgulanmış demo üründür.",
+    "category": "Creator Laptop",
+    "variants": [
+      {
+        "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa01",
+        "productId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+        "sku": "NBE15-SLV-32-1024",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 32,
+        "storageGb": 1024,
+        "price": 69999,
+        "stock": 5,
+        "imagePath": "/images/products/novabook-pro-silver.svg"
+      },
+      {
+        "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaa02",
+        "productId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+        "sku": "NBE15-BLK-48-2048",
+        "colorName": "Space Black",
+        "colorHex": "#1f2228",
+        "memoryGb": 48,
+        "storageGb": 2048,
+        "price": 89999,
+        "stock": 2,
+        "imagePath": "/images/products/novabook-pro-space-black.svg"
+      }
+    ]
+  },
+  {
+    "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+    "name": "NovaBook Mini 11",
+    "slug": "novabook-mini-11",
+    "shortDescription": "Çok hafif gövde ve temel günlük kullanım için minimal seçenek.",
+    "description": "NovaBook Mini 11, not alma, web ve taşınabilir kullanım için düşük ağırlıklı demo modeldir.",
+    "category": "Student Laptop",
+    "variants": [
+      {
+        "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbb01",
+        "productId": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+        "sku": "NBM11-SLV-8-256",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 8,
+        "storageGb": 256,
+        "price": 21999,
+        "stock": 9,
+        "imagePath": "/images/products/novabook-air-silver.svg"
+      },
+      {
+        "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbb02",
+        "productId": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+        "sku": "NBM11-MID-16-512",
+        "colorName": "Midnight",
+        "colorHex": "#30343b",
+        "memoryGb": 16,
+        "storageGb": 512,
+        "price": 29999,
+        "stock": 6,
+        "imagePath": "/images/products/novabook-air-midnight.svg"
+      }
+    ]
+  },
+  {
+    "id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+    "name": "NovaBook Workstation 17",
+    "slug": "novabook-workstation-17",
+    "shortDescription": "Büyük ekran, yüksek bellek ve ağır profesyonel işler için güçlü istasyon.",
+    "description": "NovaBook Workstation 17, analiz, modelleme ve yaratıcı üretim işlerinde yüksek kaynak ihtiyacı olan senaryolar için demo üründür.",
+    "category": "Workstation",
+    "variants": [
+      {
+        "id": "cccccccc-cccc-cccc-cccc-cccccccccc01",
+        "productId": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+        "sku": "NBW17-BLK-64-2048",
+        "colorName": "Space Black",
+        "colorHex": "#1f2228",
+        "memoryGb": 64,
+        "storageGb": 2048,
+        "price": 139999,
+        "stock": 2,
+        "imagePath": "/images/products/novabook-pro-space-black.svg"
+      },
+      {
+        "id": "cccccccc-cccc-cccc-cccc-cccccccccc02",
+        "productId": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+        "sku": "NBW17-SLV-64-4096",
+        "colorName": "Silver",
+        "colorHex": "#d8dbe0",
+        "memoryGb": 64,
+        "storageGb": 4096,
+        "price": 159999,
+        "stock": 1,
+        "imagePath": "/images/products/novabook-pro-silver.svg"
+      }
+    ]
+  }
+]

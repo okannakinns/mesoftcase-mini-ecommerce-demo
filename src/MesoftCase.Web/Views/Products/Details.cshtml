@@ -1,0 +1,181 @@
+@using System.Globalization
+@using System.Text.Json
+@using MesoftCase.Application.Common.Messages
+@using MesoftCase.Web.Localization
+@model ProductDetailViewModel
+@{
+    ViewData["Title"] = Model.Product.Name;
+    var culture = CultureInfo.CurrentCulture;
+    var uiCulture = CultureInfo.CurrentUICulture;
+    var selectedVariant = Model.SelectedVariant;
+    var variantJson = JsonSerializer.Serialize(Model.Variants, new JsonSerializerOptions(JsonSerializerDefaults.Web));
+    var maxQuantity = selectedVariant?.AvailableToAdd ?? 0;
+    var quantityInputMax = Math.Max(1, maxQuantity);
+    var quantityInputValue = maxQuantity > 0 ? 1 : 0;
+}
+
+<nav aria-label='@Localizer["ProductNavigation"]' class="back-link-wrap">
+    <a class="back-link" asp-controller="Products" asp-action="Index">@Localizer["ProductBackToProducts"]</a>
+</nav>
+
+<article class="product-detail"
+         data-product-detail
+         data-culture="@culture.Name"
+         data-quantity-invalid-template="@T(MessageType.CartInvalidQuantity, "{0}")"
+         data-stock-unavailable="@T(MessageType.JsStockUnavailable)"
+         data-stock-with-cart-template="@T(MessageType.JsStockWithCart, "{0}", "{1}", "{2}")"
+         data-stock-simple-template="@T(MessageType.JsStockSimple, "{0}")"
+         data-variants='@Html.Raw(variantJson)'>
+    <section class="product-gallery" aria-label='@Localizer["ProductImageLabel", Model.Product.Name]'>
+        <img id="product-image"
+             src="@(selectedVariant?.ImagePath ?? "/images/products/fallback.svg")"
+             alt='@Localizer["ProductSelectedImageAlt", Model.Product.Name]'
+             onerror="this.src='/images/products/fallback.svg'" />
+    </section>
+
+    <section class="product-configurator" aria-labelledby="product-title">
+        <p class="eyebrow">@CategoryLabel(Model.Product.Category)</p>
+        <h1 id="product-title">@Model.Product.Name</h1>
+        <p class="lead-copy">@ProductDescription()</p>
+
+        @if (TempData["CartAddedMessage"] is string cartAddedMessage)
+        {
+            <div class="cart-added-banner" role="status" aria-live="polite">
+                <span class="cart-added-icon" aria-hidden="true">✓</span>
+                <span>@cartAddedMessage</span>
+            </div>
+        }
+
+        @if (selectedVariant is null)
+        {
+            <div class="alert alert-warning" role="alert">@Localizer["ProductNoConfigurations"]</div>
+        }
+        else
+        {
+            <div class="price-block" aria-live="polite">
+                <span class="price-label">@Localizer["ProductCurrentPrice"]</span>
+                <strong id="variant-price">@selectedVariant.Price.ToString("C0", culture)</strong>
+                <span id="variant-sku" class="sku">@selectedVariant.Sku</span>
+            </div>
+
+            <form asp-controller="Cart" asp-action="Add" method="post" class="add-cart-form" novalidate>
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ProductId" value="@Model.Product.Id" />
+                <input type="hidden" id="VariantId" name="VariantId" value="@selectedVariant.Id" />
+
+                <fieldset class="option-group">
+                    <legend>@Localizer["ProductColorLegend"]</legend>
+                    <div class="choice-grid color-grid" role="group" aria-label='@Localizer["ProductColorSelection"]'>
+                        @foreach (var color in Model.Colors)
+                        {
+                            var isSelected = color.Name.Equals(selectedVariant.ColorName, StringComparison.OrdinalIgnoreCase);
+                            <button type="button"
+                                    class="choice-button color-choice @(isSelected ? "is-selected" : string.Empty)"
+                                    data-color-name="@color.Name"
+                                    aria-pressed="@(isSelected.ToString().ToLowerInvariant())">
+                                <span class="color-swatch" style="--swatch-color:@color.Hex"></span>
+                                <span>@color.Name</span>
+                            </button>
+                        }
+                    </div>
+                </fieldset>
+
+                <fieldset class="option-group">
+                    <legend>@Localizer["ProductConfigurationLegend"]</legend>
+                    <div class="choice-grid config-grid" role="group" aria-label='@Localizer["ProductConfigurationSelection"]'>
+                        @foreach (var configuration in Model.Configurations)
+                        {
+                            var isSelected = configuration.Key == selectedVariant.ConfigurationKey;
+                            <button type="button"
+                                    class="choice-button config-choice @(isSelected ? "is-selected" : string.Empty)"
+                                    data-config-key="@configuration.Key"
+                                    aria-pressed="@(isSelected.ToString().ToLowerInvariant())">
+                                @configuration.Label
+                            </button>
+                        }
+                    </div>
+                </fieldset>
+
+                <div class="stock-line" id="variant-stock" aria-live="polite">
+                    @FormatStockText(selectedVariant)
+                </div>
+
+                <div class="quantity-row">
+                    <label for="Quantity">@Localizer["ProductQuantity"]</label>
+                    <input id="Quantity"
+                           name="Quantity"
+                           type="number"
+                           min="1"
+                           max="@quantityInputMax"
+                           step="1"
+                           value="@quantityInputValue"
+                           required
+                           data-quantity-input
+                           disabled="@(maxQuantity <= 0)"
+                           inputmode="numeric"
+                           class="form-control" />
+                </div>
+
+                <button id="add-to-cart-button" type="submit" class="btn btn-dark btn-lg w-100" disabled="@(maxQuantity <= 0)">
+                    @Localizer["ProductAddToCart"]
+                </button>
+            </form>
+        }
+    </section>
+</article>
+
+@section Scripts {
+    <script src="~/js/product-details.js" asp-append-version="true"></script>
+}
+
+@functions {
+    private string T(MessageType type, params object[] args)
+    {
+        return type.GetLanguage(CultureInfo.CurrentUICulture, args);
+    }
+
+    private string ProductDescription()
+    {
+        var type = Model.Product.Name switch
+        {
+            "NovaBook Air 13" => "ProductDescriptionNovaBookAir13",
+            "NovaBook Pro 14" => "ProductDescriptionNovaBookPro14",
+            "NovaBook Studio 16" => "ProductDescriptionNovaBookStudio16",
+            "NovaBook Go 12" => "ProductDescriptionNovaBookGo12",
+            "NovaBook Business 14" => "ProductDescriptionNovaBookBusiness14",
+            "NovaBook Max 16" => "ProductDescriptionNovaBookMax16",
+            "NovaBook Lite 14" => "ProductDescriptionNovaBookLite14",
+            "NovaBook Flex 13" => "ProductDescriptionNovaBookFlex13",
+            "NovaBook Dev 15" => "ProductDescriptionNovaBookDev15",
+            "NovaBook Edit 15" => "ProductDescriptionNovaBookEdit15",
+            "NovaBook Mini 11" => "ProductDescriptionNovaBookMini11",
+            "NovaBook Workstation 17" => "ProductDescriptionNovaBookWorkstation17",
+            _ => null
+        };
+
+        return type is null ? Model.Product.Description : Localizer[type];
+    }
+
+    private string CategoryLabel(string category)
+    {
+        var key = category switch
+        {
+            "Ultrabook" => "CategoryUltrabook",
+            "Performance Laptop" => "CategoryPerformanceLaptop",
+            "Creator Laptop" => "CategoryCreatorLaptop",
+            "Student Laptop" => "CategoryStudentLaptop",
+            "Business Laptop" => "CategoryBusinessLaptop",
+            "Workstation" => "CategoryWorkstation",
+            _ => null
+        };
+
+        return key is null ? category : Localizer[key];
+    }
+
+    private string FormatStockText(ProductVariantSelectionViewModel variant)
+    {
+        return variant.QuantityInCart > 0
+            ? T(MessageType.JsStockWithCart, variant.Stock, variant.QuantityInCart, variant.AvailableToAdd)
+            : T(MessageType.JsStockSimple, variant.Stock);
+    }
+}

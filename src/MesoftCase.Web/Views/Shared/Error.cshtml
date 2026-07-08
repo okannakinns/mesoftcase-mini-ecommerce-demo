@@ -1,0 +1,15 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = Localizer["ErrorTitle"];
+}
+
+<section class="state-panel" aria-labelledby="error-title">
+    <p class="eyebrow">@Localizer["ErrorEyebrow", Model.StatusCode]</p>
+    <h1 id="error-title">@Localizer["ErrorHeading"]</h1>
+    <p>@Model.Message</p>
+    @if (Model.ShowRequestId)
+    {
+        <p class="text-muted small">@Localizer["ErrorRequestId"] <code>@Model.RequestId</code></p>
+    }
+    <a class="btn btn-dark" asp-controller="Products" asp-action="Index">@Localizer["BackToProducts"]</a>
+</section>
